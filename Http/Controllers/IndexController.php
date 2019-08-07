@@ -47,7 +47,10 @@ class IndexController extends Controller
         try {
             return new EnderecoResource($this->enderecoService->cadastrar($request->all()));
         } catch (Exception $exception) {
-            return response($exception->getMessage(), $exception->getCode());
+            return response([
+                'status' => $exception->getCode(),
+                'detail' => $exception->getMessage(),
+            ], $exception->getCode());
         }
     }
 }

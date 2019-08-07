@@ -52,7 +52,7 @@ class EnderecoService
      */
     public function cadastrar(array $arrParams = array())
     {
-//        $this->enderecoValidate->validar($params);
+        $this->enderecoValidate->validar($arrParams);
         $objEndereco = new EnderecoEntity();
         $this->popular($objEndereco, $arrParams);
         $objEndereco->save();

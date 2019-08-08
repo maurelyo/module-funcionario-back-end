@@ -2,6 +2,7 @@
 
 namespace App\Modules\Endereco\Http\Services;
 
+use App\Core\Exceptions\BusinessException;
 use App\Modules\Endereco\Domain\EnderecoEntity;
 use App\Modules\Endereco\Domain\EnderecoRepository;
 use App\Modules\Endereco\Validate\EnderecoValidate;
@@ -42,7 +43,7 @@ class EnderecoService
      */
     public function listar()
     {
-        return $this->enderecoRepository->listar();
+        return $this->enderecoRepository->all();
     }
 
     /**
@@ -56,6 +57,47 @@ class EnderecoService
         $objEndereco = new EnderecoEntity();
         $this->popular($objEndereco, $arrParams);
         $objEndereco->save();
+        return $objEndereco;
+    }
+
+    /**
+     * @param $id
+     * @param array $arrParams
+     * @return mixed
+     * @throws Exception
+     */
+    public function alterar($id, array $arrParams = array())
+    {
+        $this->enderecoValidate->validar($arrParams);
+        $objEndereco = $this->recuperar($id);
+        $this->popular($objEndereco, $arrParams);
+        $objEndereco->save();
+        return $objEndereco;
+    }
+
+    /**
+     * @param $id
+     * @return mixed
+     * @throws Exception
+     */
+    public function excluir($id)
+    {
+        $objEndereco = $this->recuperar($id);
+        $this->enderecoRepository->delete($id);
+        return $objEndereco;
+    }
+
+    /**
+     * @param $id
+     * @return EnderecoEntity
+     */
+    public function recuperar($id): EnderecoEntity
+    {
+        $this->enderecoValidate->validarUuid($id);
+        $objEndereco = $this->enderecoRepository->find($id);
+        if (!$objEndereco) {
+            throw new BusinessException(BusinessException::NOT_FOUND_ID, 'Endereço', 404);
+        }
         return $objEndereco;
     }
 

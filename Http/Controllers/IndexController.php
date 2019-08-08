@@ -27,30 +27,54 @@ class IndexController extends Controller
 
     /**
      * Lista Enderecos
-     * @return EnderecoResourceCollection|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
+     * @return EnderecoResourceCollection
      */
     public function index()
     {
-        try {
-            return new EnderecoResourceCollection($this->enderecoService->listar()->paginate());
-        } catch (Exception $exception) {
-            return response($exception->getMessage(), $exception->getCode());
-        }
+        return new EnderecoResourceCollection($this->enderecoService->listar()->paginate());
     }
 
     /**
      * @param Request $request
-     * @return EnderecoResource|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
+     * @return EnderecoResource
+     * @throws Exception
      */
     public function store(Request $request)
     {
-        try {
-            return new EnderecoResource($this->enderecoService->cadastrar($request->all()));
-        } catch (Exception $exception) {
-            return response([
-                'status' => $exception->getCode(),
-                'detail' => $exception->getMessage(),
-            ], $exception->getCode());
-        }
+        return new EnderecoResource($this->enderecoService->cadastrar($request->all()));
+    }
+
+    /**
+     * @param $id
+     * @param Request $request
+     * @return EnderecoResource
+     * @throws Exception
+     */
+    public function update($id, Request $request)
+    {
+        return new EnderecoResource($this->enderecoService->alterar($id, $request->all()));
+    }
+
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param $id
+     * @return EnderecoResource
+     * @throws Exception
+     */
+    public function destroy($id)
+    {
+        return new EnderecoResource($this->enderecoService->excluir($id));
+    }
+
+    /**
+     * @param $id
+     * @return EnderecoResource
+     * @throws Exception
+     */
+    public function show($id)
+    {
+        return new EnderecoResource($this->enderecoService->recuperar($id));
     }
 }

@@ -4,14 +4,25 @@
 namespace App\Modules\Endereco\Domain;
 
 
+use App\Core\Domain\AbstractRepository;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
 /**
  * Class EnderecoRepository
  * @package App\Modules\Endereco\Domain
  */
-class EnderecoRepository
+class EnderecoRepository extends AbstractRepository
 {
+    /**
+     * UserRepository constructor.
+     * @param Model $model
+     */
+    public function __construct()
+    {
+        parent::__construct(new EnderecoEntity());
+    }
+
     /**
      * @return \Illuminate\Database\Query\Builder
      */

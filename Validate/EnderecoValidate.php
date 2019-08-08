@@ -39,7 +39,7 @@ class EnderecoValidate extends AbstractValidate
         if (Validator::make($arrParams,
             ['id_tipo_endereco' => 'required|integer|exists:tb_tipo_endereco'])->fails()
         ) {
-            throw new BusinessException(sprintf(BusinessException::INVALID_PARAM, 'Tipo de Endereço'));
+            throw new BusinessException(BusinessException::INVALID_PARAM_ID, 'Tipo de Endereço');
         }
     }
 
@@ -52,7 +52,7 @@ class EnderecoValidate extends AbstractValidate
         if (Validator::make($arrParams,
             ['id_unidade_federativa' => 'required|integer|exists:tb_unidade_federativa'])->fails()
         ) {
-            throw new BusinessException(sprintf(BusinessException::INVALID_PARAM, 'Unidade Federativa'));
+            throw new BusinessException(BusinessException::INVALID_PARAM_ID, 'Unidade Federativa');
         }
     }
 
@@ -63,7 +63,7 @@ class EnderecoValidate extends AbstractValidate
     private function validarCep($arrParams): void
     {
         if (Validator::make($arrParams, ['co_cep' => 'nullable|string|max:8'])->fails()) {
-            throw new BusinessException(sprintf(BusinessException::INVALID_PARAM, 'CEP'));
+            throw new BusinessException(BusinessException::INVALID_PARAM_ID, 'CEP');
         }
     }
 
@@ -74,7 +74,7 @@ class EnderecoValidate extends AbstractValidate
     private function validarLogradouro($arrParams): void
     {
         if (Validator::make($arrParams, ['ds_logradouro' => 'required|string|max:200'])->fails()) {
-            throw new BusinessException(sprintf(BusinessException::INVALID_PARAM, 'Logradouro'));
+            throw new BusinessException(BusinessException::INVALID_PARAM_ID, 'Logradouro');
         }
     }
 
@@ -85,7 +85,7 @@ class EnderecoValidate extends AbstractValidate
     private function validarNumero($arrParams): void
     {
         if (Validator::make($arrParams, ['co_numero' => 'required|string|max:10'])->fails()) {
-            throw new BusinessException(sprintf(BusinessException::INVALID_PARAM, 'Número Endereço'));
+            throw new BusinessException(BusinessException::INVALID_PARAM_ID, 'Número Endereço');
         }
     }
 
@@ -96,7 +96,7 @@ class EnderecoValidate extends AbstractValidate
     private function validarCidade($arrParams): void
     {
         if (Validator::make($arrParams, ['no_cidade' => 'required|string|max:80'])->fails()) {
-            throw new BusinessException(sprintf(BusinessException::INVALID_PARAM, 'Cidade'));
+            throw new BusinessException(BusinessException::INVALID_PARAM_ID, 'Cidade');
         }
     }
 
@@ -107,7 +107,7 @@ class EnderecoValidate extends AbstractValidate
     private function validarBairro($arrParams): void
     {
         if (Validator::make($arrParams, ['no_bairro' => 'required|string|max:80'])->fails()) {
-            throw new BusinessException(sprintf(BusinessException::INVALID_PARAM, 'Bairro'));
+            throw new BusinessException(BusinessException::INVALID_PARAM_ID, 'Bairro');
         }
     }
 
@@ -118,7 +118,7 @@ class EnderecoValidate extends AbstractValidate
     private function validarReferencia($arrParams): void
     {
         if (Validator::make($arrParams, ['ds_referencia' => 'nullable|string|max:100'])->fails()) {
-            throw new BusinessException(sprintf(BusinessException::INVALID_PARAM, 'Referência'));
+            throw new BusinessException(BusinessException::INVALID_PARAM_ID, 'Referência');
         }
     }
 }

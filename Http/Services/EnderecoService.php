@@ -96,7 +96,7 @@ class EnderecoService
         $this->enderecoValidate->validarUuid($id);
         $objEndereco = $this->enderecoRepository->find($id);
         if (!$objEndereco) {
-            throw new BusinessException(BusinessException::NOT_FOUND_ID, 'Endereço', 404);
+            throw new BusinessException(BusinessException::INVALID_ID, 'Endereço', 404);
         }
         return $objEndereco;
     }

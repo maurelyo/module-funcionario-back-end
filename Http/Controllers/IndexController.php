@@ -1,80 +1,79 @@
 <?php
 
-namespace App\Modules\Endereco\Http\Controllers;
+namespace App\Modules\Cliente\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
-use App\Modules\Endereco\Http\Resources\EnderecoResource;
-use App\Modules\Endereco\Http\Resources\EnderecoResourceCollection;
-use App\Modules\Endereco\Http\Services\EnderecoService;
+use App\Modules\Cliente\Http\Resources\ClienteResource;
+use App\Modules\Cliente\Http\Resources\ClienteResourceCollection;
+use App\Modules\Cliente\Http\Services\ClienteService;
 use Exception;
 use Illuminate\Http\Request;
 
 class IndexController extends Controller
 {
     /**
-     * @var EnderecoService
+     * @var ClienteService
      */
-    private $enderecoService;
+    private $clienteService;
 
     /**
-     * EnderecoController constructor.
-     * @param EnderecoService $enderecoService
+     * ClienteController constructor.
+     * @param ClienteService $clienteService
      */
-    public function __construct(EnderecoService $enderecoService)
+    public function __construct(ClienteService $clienteService)
     {
-        $this->enderecoService = $enderecoService;
+        $this->clienteService = $clienteService;
     }
 
     /**
-     * Lista Enderecos
-     * @return EnderecoResourceCollection
+     * Lista Clientes
+     * @return ClienteResourceCollection
      */
     public function index()
     {
-        return new EnderecoResourceCollection($this->enderecoService->listar()->paginate());
+        return new ClienteResourceCollection($this->clienteService->listar()->paginate());
     }
 
     /**
      * @param Request $request
-     * @return EnderecoResource
+     * @return ClienteResource
      * @throws Exception
      */
     public function store(Request $request)
     {
-        return new EnderecoResource($this->enderecoService->cadastrar($request->all()));
+        return new ClienteResource($this->clienteService->cadastrar($request->all()));
     }
 
     /**
      * @param $id
      * @param Request $request
-     * @return EnderecoResource
+     * @return ClienteResource
      * @throws Exception
      */
     public function update($id, Request $request)
     {
-        return new EnderecoResource($this->enderecoService->alterar($id, $request->all()));
+        return new ClienteResource($this->clienteService->alterar($id, $request->all()));
     }
-
 
     /**
      * Remove the specified resource from storage.
      *
      * @param $id
-     * @return EnderecoResource
+     * @return ClienteResource
      * @throws Exception
      */
     public function destroy($id)
     {
-        return new EnderecoResource($this->enderecoService->excluir($id));
+        return new ClienteResource($this->clienteService->excluir($id));
     }
 
     /**
      * @param $id
-     * @return EnderecoResource
+     * @return ClienteResource
      * @throws Exception
      */
     public function show($id)
     {
-        return new EnderecoResource($this->enderecoService->recuperar($id));
+        return new ClienteResource($this->clienteService->recuperar($id));
     }
 }

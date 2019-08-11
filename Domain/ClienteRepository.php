@@ -1,24 +1,24 @@
 <?php
 
 
-namespace App\Modules\Endereco\Domain;
+namespace App\Modules\Cliente\Domain;
 
 
 use App\Core\Domain\AbstractRepository;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Class EnderecoRepository
- * @package App\Modules\Endereco\Domain
+ * Class ClienteRepository
+ * @package App\Modules\Cliente\Domain
  */
-class EnderecoRepository extends AbstractRepository
+class ClienteRepository extends AbstractRepository
 {
     /**
      * UserRepository constructor.
      */
     public function __construct()
     {
-        parent::__construct(new EnderecoEntity());
+        parent::__construct(new ClienteEntity());
     }
 
     /**
@@ -26,6 +26,6 @@ class EnderecoRepository extends AbstractRepository
      */
     public function listar()
     {
-        return DB::table('tb_endereco')->select(['*'])->whereNull(['dt_exclusao']);
+        return DB::table('tb_cliente')->select(['*'])->whereNull(['dt_exclusao']);
     }
 }

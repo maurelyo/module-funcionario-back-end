@@ -1,27 +1,27 @@
 <?php
 
-namespace App\Modules\Endereco\Domain;
+namespace App\Modules\Cliente\Domain;
 
 use App\Core\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class EnderecoEntity
- * @package App\Modules\Endereco\Domain
+ * Class ClienteEntity
+ * @package App\Modules\Cliente\Domain
  */
-class EnderecoEntity extends Model
+class ClienteEntity extends Model
 {
     use Uuids;
 
     /**
      * @var string
      */
-    protected $table = 'tb_endereco';
+    protected $table = 'tb_cliente';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_endereco';
+    protected $primaryKey = 'id_cliente';
 
     /**
      * @var bool
@@ -46,14 +46,11 @@ class EnderecoEntity extends Model
      * @var array
      */
     protected $fillable = [
-        'id_tipo_endereco',
-        'id_unidade_federativa',
-        'co_cep',
-        'ds_logradouro',
-        'co_numero',
-        'no_cidade',
-        'no_bairro',
-        'ds_referencia',
+        'id_cliente',
+        'no_cliente',
+        'co_cpf',
+        'dt_nascimento',
+        'tx_foto',
         'dt_exclusao',
         'dt_alteracao',
         'id_usuario',

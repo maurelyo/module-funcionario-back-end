@@ -7,9 +7,9 @@ Route::group(['middleware' => ['api']], function () {
     // private routes
     Route::middleware('auth')->group(function () {
         Route::get('/',                     'IndexController@index');
-        Route::get('/{cliente}',            'IndexController@show');
+        Route::get('/{funcionario}',            'IndexController@show');
         Route::post('/',                    'IndexController@store');
-        Route::put('/{cliente}',            'IndexController@update');
-        Route::delete('/{cliente}',         'IndexController@destroy');
+        Route::put('/{funcionario}',            'IndexController@update');
+        Route::delete('/{funcionario}',         'IndexController@destroy');
     });
 });

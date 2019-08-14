@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Modules\Cliente\Validate;
+namespace App\Modules\Funcionario\Validate;
 
 
 use App\Core\Exceptions\BusinessException;
@@ -9,19 +9,20 @@ use App\Core\Validate\AbstractValidate;
 use Illuminate\Support\Facades\Validator;
 
 /**
- * Class ClienteValidate
- * @package App\Modules\Cliente\Validate
+ * Class FuncionarioValidate
+ * @package App\Modules\Funcionario\Validate
  */
-class ClienteValidate extends AbstractValidate
+class FuncionarioValidate extends AbstractValidate
 {
     /**
      * @param array $arrParams
-     * @throws BusinessException
+     * @param null $strIdFuncionario
      */
-    public function validar(array $arrParams = array()): void
+    public function validar(array $arrParams = array(), $strIdFuncionario = null): void
     {
         $this->validarNome($arrParams);
-        $this->validarCpf($arrParams, 'tb_cliente');
+        $this->validarCpf($arrParams, 'tb_funcionario', $strIdFuncionario);
+        $this->validarCnpj($arrParams, 'tb_funcionario', $strIdFuncionario);
         $this->validarDataNascimento($arrParams);
         $this->validarFoto($arrParams);
     }
@@ -33,7 +34,7 @@ class ClienteValidate extends AbstractValidate
     private function validarNome($arrParams): void
     {
         if (Validator::make($arrParams,
-            ['no_cliente' => 'required|string|max:200'])->fails()
+            ['no_funcionario' => 'required|string|max:200'])->fails()
         ) {
             throw new BusinessException(BusinessException::INVALID_PARAM, 'Nome');
         }

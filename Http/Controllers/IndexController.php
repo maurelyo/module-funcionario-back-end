@@ -1,79 +1,79 @@
 <?php
 
-namespace App\Modules\Cliente\Http\Controllers;
+namespace App\Modules\Funcionario\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
-use App\Modules\Cliente\Http\Resources\ClienteResource;
-use App\Modules\Cliente\Http\Resources\ClienteResourceCollection;
-use App\Modules\Cliente\Http\Services\ClienteService;
+use App\Modules\Funcionario\Http\Resources\FuncionarioResource;
+use App\Modules\Funcionario\Http\Resources\FuncionarioResourceCollection;
+use App\Modules\Funcionario\Http\Services\FuncionarioService;
 use Exception;
 use Illuminate\Http\Request;
 
 class IndexController extends Controller
 {
     /**
-     * @var ClienteService
+     * @var FuncionarioService
      */
-    private $clienteService;
+    private $funcionarioService;
 
     /**
-     * ClienteController constructor.
-     * @param ClienteService $clienteService
+     * FuncionarioController constructor.
+     * @param FuncionarioService $funcionarioService
      */
-    public function __construct(ClienteService $clienteService)
+    public function __construct(FuncionarioService $funcionarioService)
     {
-        $this->clienteService = $clienteService;
+        $this->funcionarioService = $funcionarioService;
     }
 
     /**
-     * Lista Clientes
-     * @return ClienteResourceCollection
+     * Lista Funcionarios
+     * @return FuncionarioResourceCollection
      */
     public function index()
     {
-        return new ClienteResourceCollection($this->clienteService->listar()->paginate());
+        return new FuncionarioResourceCollection($this->funcionarioService->listar()->paginate());
     }
 
     /**
      * @param Request $request
-     * @return ClienteResource
+     * @return FuncionarioResource
      * @throws Exception
      */
     public function store(Request $request)
     {
-        return new ClienteResource($this->clienteService->cadastrar($request->all()));
+        return new FuncionarioResource($this->funcionarioService->cadastrar($request->all()));
     }
 
     /**
      * @param $id
      * @param Request $request
-     * @return ClienteResource
+     * @return FuncionarioResource
      * @throws Exception
      */
     public function update($id, Request $request)
     {
-        return new ClienteResource($this->clienteService->alterar($id, $request->all()));
+        return new FuncionarioResource($this->funcionarioService->alterar($id, $request->all()));
     }
 
     /**
      * Remove the specified resource from storage.
      *
      * @param $id
-     * @return ClienteResource
+     * @return FuncionarioResource
      * @throws Exception
      */
     public function destroy($id)
     {
-        return new ClienteResource($this->clienteService->excluir($id));
+        return new FuncionarioResource($this->funcionarioService->excluir($id));
     }
 
     /**
      * @param $id
-     * @return ClienteResource
+     * @return FuncionarioResource
      * @throws Exception
      */
     public function show($id)
     {
-        return new ClienteResource($this->clienteService->recuperar($id));
+        return new FuncionarioResource($this->funcionarioService->recuperar($id));
     }
 }

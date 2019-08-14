@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Modules\Cliente\Database\Seeds;
+namespace App\Modules\Funcionario\Database\Seeds;
 
 use DateTime;
 use Illuminate\Database\Seeder;
@@ -14,11 +14,11 @@ class ModulePermissionSeeder extends Seeder
     public function run()
     {
         $array = [
-            '\App\Modules\Cliente\Http\Controllers\IndexController@index',
-            '\App\Modules\Cliente\Http\Controllers\IndexController@store',
-            '\App\Modules\Cliente\Http\Controllers\IndexController@show',
-            '\App\Modules\Cliente\Http\Controllers\IndexController@update',
-            '\App\Modules\Cliente\Http\Controllers\IndexController@destroy',
+            '\App\Modules\Funcionario\Http\Controllers\IndexController@index',
+            '\App\Modules\Funcionario\Http\Controllers\IndexController@store',
+            '\App\Modules\Funcionario\Http\Controllers\IndexController@show',
+            '\App\Modules\Funcionario\Http\Controllers\IndexController@update',
+            '\App\Modules\Funcionario\Http\Controllers\IndexController@destroy',
         ];
         foreach ($array as $strName) {
             DB::table('permissions')->insert([

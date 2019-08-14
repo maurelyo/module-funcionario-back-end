@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Modules\Cliente\Providers;
+namespace App\Modules\Funcionario\Providers;
 
 
 use Illuminate\Support\Facades\Route;
@@ -9,7 +9,7 @@ use Illuminate\Support\ServiceProvider;
 
 /**
  * Class ModuleServiceProvider
- * @package App\Modules\Cliente\Providers
+ * @package App\Modules\Funcionario\Providers
  */
 class ModuleServiceProvider extends ServiceProvider
 {

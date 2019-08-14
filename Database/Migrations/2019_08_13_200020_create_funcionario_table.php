@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateClienteTable extends Migration
+class CreateFuncionarioTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,16 +13,17 @@ class CreateClienteTable extends Migration
      */
     public function up()
     {
-        Schema::create('tb_cliente', function (Blueprint $table) {
-            $table->uuid('id_cliente');
-            $table->primary('id_cliente');
-            $table->string('no_cliente', 200);
+        Schema::create('tb_funcionario', function (Blueprint $table) {
+            $table->uuid('id_funcionario');
+            $table->primary('id_funcionario');
+            $table->string('no_funcionario', 200);
             $table->string('co_cpf', 11)->nullable()->unique();
+            $table->string('co_cnpj', 14)->nullable()->unique();
             $table->date('dt_nascimento')->nullable();
             $table->text('tx_foto')->nullable();
             $table->timestamp('dt_exclusao')->nullable();
             $table->timestamp('dt_alteracao')->useCurrent();
-            $table->integer('id_usuario')->useCurrent();
+            $table->integer('id_usuario');
             $table->foreign('id_usuario')->references('id')->on('users');
         });
     }
@@ -34,6 +35,6 @@ class CreateClienteTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('tb_cliente');
+        Schema::dropIfExists('tb_funcionario');
     }
 }

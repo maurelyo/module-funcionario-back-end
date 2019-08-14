@@ -1,27 +1,27 @@
 <?php
 
-namespace App\Modules\Cliente\Domain;
+namespace App\Modules\Funcionario\Domain;
 
 use App\Core\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class ClienteEntity
- * @package App\Modules\Cliente\Domain
+ * Class FuncionarioEntity
+ * @package App\Modules\Funcionario\Domain
  */
-class ClienteEntity extends Model
+class FuncionarioEntity extends Model
 {
     use Uuids;
 
     /**
      * @var string
      */
-    protected $table = 'tb_cliente';
+    protected $table = 'tb_funcionario';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_cliente';
+    protected $primaryKey = 'id_funcionario';
 
     /**
      * @var bool
@@ -46,9 +46,10 @@ class ClienteEntity extends Model
      * @var array
      */
     protected $fillable = [
-        'id_cliente',
-        'no_cliente',
+        'id_funcionario',
+        'no_funcionario',
         'co_cpf',
+        'co_cnpj',
         'dt_nascimento',
         'tx_foto',
         'dt_exclusao',

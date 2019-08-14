@@ -19,6 +19,9 @@ class ModulePermissionSeeder extends Seeder
             '\App\Modules\Funcionario\Http\Controllers\IndexController@show',
             '\App\Modules\Funcionario\Http\Controllers\IndexController@update',
             '\App\Modules\Funcionario\Http\Controllers\IndexController@destroy',
+
+            '\App\Modules\Funcionario\Http\Controllers\FuncionarioUsuarioController@store',
+            '\App\Modules\Funcionario\Http\Controllers\FuncionarioUsuarioController@destroy',
         ];
         foreach ($array as $strName) {
             DB::table('permissions')->insert([

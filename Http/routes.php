@@ -6,10 +6,14 @@ use Illuminate\Support\Facades\Route;
 Route::group(['middleware' => ['api']], function () {
     // private routes
     Route::middleware('auth')->group(function () {
-        Route::get('/',                     'IndexController@index');
-        Route::get('/{funcionario}',            'IndexController@show');
-        Route::post('/',                    'IndexController@store');
-        Route::put('/{funcionario}',            'IndexController@update');
-        Route::delete('/{funcionario}',         'IndexController@destroy');
+        Route::get('/',             'IndexController@index');
+        Route::get('/{funcionario}','IndexController@show');
+        Route::post('/',            'IndexController@store');
+        Route::put('/{funcionario}','IndexController@update');
+        Route::delete('/{funcionario}','IndexController@destroy');
+
+        // Usuário de Funcionário
+        Route::post('/{funcionario}/usuario',   'FuncionarioUsuarioController@store');
+        Route::delete('/{funcionario}/usuario', 'FuncionarioUsuarioController@destroy');
     });
 });

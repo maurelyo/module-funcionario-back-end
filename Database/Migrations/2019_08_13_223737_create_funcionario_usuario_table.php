@@ -18,7 +18,7 @@ class CreateFuncionarioUsuarioTable extends Migration
             $table->foreign('id_funcionario')->references('id_funcionario')->on('tb_funcionario');
             $table->integer('id_usuario');
             $table->foreign('id_usuario')->references('id')->on('users');
-            $table->unique(['id_funcionario', 'id_usuario']);
+            $table->primary(['id_funcionario', 'id_usuario']);
         });
     }
 

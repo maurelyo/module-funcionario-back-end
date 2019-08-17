@@ -6,11 +6,14 @@ use App\Core\Http\Controllers\Controller;
 use App\Modules\Funcionario\Http\Resources\FuncionarioResource;
 use App\Modules\Funcionario\Http\Resources\FuncionarioResourceCollection;
 use App\Modules\Funcionario\Http\Services\FuncionarioService;
+use App\Modules\Funcionario\Traits\UsuarioLogado;
 use Exception;
 use Illuminate\Http\Request;
 
 class IndexController extends Controller
 {
+    use UsuarioLogado;
+
     /**
      * @var FuncionarioService
      */

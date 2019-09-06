@@ -112,10 +112,10 @@ class FuncionarioService
     private function popular(FuncionarioEntity $objFuncionario, array $arrParams)
     {
         $objFuncionario->no_funcionario = $arrParams['no_funcionario'];
-        $objFuncionario->co_cpf         = $arrParams['co_cpf'] ?? null;
-        $objFuncionario->co_cnpj        = $arrParams['co_cnpj'] ?? null;
+        $objFuncionario->co_cpf = isset($arrParams['co_cpf']) ? $arrParams['co_cpf'] : null;
+        $objFuncionario->co_cnpj = isset($arrParams['co_cnpj']) ? $arrParams['co_cnpj'] : null;
         $objFuncionario->dt_nascimento  = isset($arrParams['dt_nascimento']) ? U::convertDate($arrParams['dt_nascimento']) : null;
-        $objFuncionario->tx_foto        = $arrParams['tx_foto'] ?? null;
+        $objFuncionario->tx_foto = isset($arrParams['tx_foto']) ? $arrParams['tx_foto'] : null;
         $objFuncionario->dt_alteracao   = new DateTime;
         $objFuncionario->id_usuario     = Auth::user()->getAuthIdentifier();
     }

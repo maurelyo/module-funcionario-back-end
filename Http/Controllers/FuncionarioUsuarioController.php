@@ -3,6 +3,7 @@
 namespace App\Modules\Funcionario\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
+use App\Modules\Funcionario\Domain\FuncionarioUsuarioEntity;
 use App\Modules\Funcionario\Http\Resources\FuncionarioUsuarioResource;
 use App\Modules\Funcionario\Http\Services\FuncionarioUsuarioService;
 use Exception;
@@ -32,10 +33,11 @@ class FuncionarioUsuarioController extends Controller
      */
     public function store($strIdFuncionario, Request $request)
     {
-        return new FuncionarioUsuarioResource($this->funcionarioUsuarioService->cadastrar(array_merge(
+        $return = $this->funcionarioUsuarioService->cadastrar(array_merge(
             $request->all(),
             ['id_funcionario' => $strIdFuncionario]
-        )));
+        ));
+        return response(['data' => $return instanceof FuncionarioUsuarioEntity]);
     }
 
     /**
@@ -48,5 +50,15 @@ class FuncionarioUsuarioController extends Controller
     public function destroy($id)
     {
         return response()->json(['data' => $this->funcionarioUsuarioService->excluir($id)]);
+    }
+
+    /**
+     * @param $strIdFuncionario
+     * @return FuncionarioUsuarioResource
+     * @throws Exception
+     */
+    public function show($strIdFuncionario)
+    {
+        return new FuncionarioUsuarioResource($this->funcionarioUsuarioService->recuperar($strIdFuncionario));
     }
 }

@@ -5,8 +5,10 @@ namespace App\Modules\Funcionario\Http\Services;
 use App\Core\Domain\UserEntity;
 use App\Core\Exceptions\BusinessException;
 use App\Modules\Funcionario\Domain\FuncionarioUsuarioEntity;
+use App\Modules\Funcionario\Domain\FuncionarioUsuarioRepository;
 use App\Modules\Funcionario\Validate\FuncionarioUsuarioValidate;
 use Exception;
+use stdClass;
 
 /**
  * Class FuncionarioUsuarioService
@@ -25,16 +27,24 @@ class FuncionarioUsuarioService
     private $funcionarioService;
 
     /**
+     * @var FuncionarioUsuarioRepository
+     */
+    private $funcionarioUsuarioRepository;
+
+    /**
      * FuncionarioUsuarioService constructor.
      * @param FuncionarioUsuarioValidate $funcionarioUsuarioValidate
      * @param FuncionarioService $funcionarioService
+     * @param FuncionarioUsuarioRepository $funcionarioUsuarioRepository
      */
     public function __construct(
         FuncionarioUsuarioValidate $funcionarioUsuarioValidate,
-        FuncionarioService $funcionarioService
+        FuncionarioService $funcionarioService,
+        FuncionarioUsuarioRepository $funcionarioUsuarioRepository
     ) {
         $this->funcionarioUsuarioValidate = $funcionarioUsuarioValidate;
         $this->funcionarioService = $funcionarioService;
+        $this->funcionarioUsuarioRepository = $funcionarioUsuarioRepository;
     }
 
     /**
@@ -67,12 +77,12 @@ class FuncionarioUsuarioService
 
     /**
      * @param $id
-     * @return FuncionarioUsuarioEntity
+     * @return stdClass[id_usuario, name, email]
      */
-    public function recuperar($id): FuncionarioUsuarioEntity
+    public function recuperar($id)
     {
         $this->funcionarioUsuarioValidate->validarUuid($id);
-        $objFuncionarioUsuario = FuncionarioUsuarioEntity::where('id_funcionario', $id)->first();
+        $objFuncionarioUsuario = $this->funcionarioUsuarioRepository->recuperar($id)->first();
         if (!$objFuncionarioUsuario) {
             throw new BusinessException(BusinessException::INVALID_ID, 'Usuário do Funcionario', 404);
         }

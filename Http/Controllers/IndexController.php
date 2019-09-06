@@ -31,7 +31,7 @@ class IndexController extends Controller
      */
     public function index()
     {
-        return new FuncionarioResourceCollection($this->funcionarioService->listar()->paginate());
+        return new FuncionarioResourceCollection($this->funcionarioService->listar()->get());
     }
 
     /**

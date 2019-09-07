@@ -8,6 +8,9 @@ use App\Modules\Funcionario\Domain\FuncionarioUsuarioEntity;
 use App\Modules\Funcionario\Domain\FuncionarioUsuarioRepository;
 use App\Modules\Funcionario\Validate\FuncionarioUsuarioValidate;
 use Exception;
+use Illuminate\Auth\Passwords\PasswordBroker;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use stdClass;
 
 /**
@@ -32,19 +35,27 @@ class FuncionarioUsuarioService
     private $funcionarioUsuarioRepository;
 
     /**
+     * @var PasswordBroker
+     */
+    private $passwordBroker;
+
+    /**
      * FuncionarioUsuarioService constructor.
      * @param FuncionarioUsuarioValidate $funcionarioUsuarioValidate
      * @param FuncionarioService $funcionarioService
      * @param FuncionarioUsuarioRepository $funcionarioUsuarioRepository
+     * @param PasswordBroker $passwordBroker
      */
     public function __construct(
         FuncionarioUsuarioValidate $funcionarioUsuarioValidate,
         FuncionarioService $funcionarioService,
-        FuncionarioUsuarioRepository $funcionarioUsuarioRepository
+        FuncionarioUsuarioRepository $funcionarioUsuarioRepository,
+        PasswordBroker $passwordBroker
     ) {
         $this->funcionarioUsuarioValidate = $funcionarioUsuarioValidate;
         $this->funcionarioService = $funcionarioService;
         $this->funcionarioUsuarioRepository = $funcionarioUsuarioRepository;
+        $this->passwordBroker = $passwordBroker;
     }
 
     /**
@@ -54,14 +65,26 @@ class FuncionarioUsuarioService
      */
     public function cadastrar(array $arrParams = array()): FuncionarioUsuarioEntity
     {
-        $this->funcionarioUsuarioValidate->validar($arrParams);
-        $objFuncionario = $this->funcionarioService->recuperar($arrParams['id_funcionario']);
-        $objUsuario = UserEntity::find($arrParams['id_usuario']);
-        $objFuncionarioUsuario = FuncionarioUsuarioEntity::create([
-            'id_funcionario' => $objFuncionario->id_funcionario,
-            'id_usuario' => $objUsuario->id,
-        ]);
-        return $objFuncionarioUsuario;
+        DB::beginTransaction();
+        try {
+            $this->funcionarioUsuarioValidate->validar($arrParams);
+            $objFuncionario = $this->funcionarioService->recuperar($arrParams['id_funcionario']);
+            $objUsuario = UserEntity::create([
+                'name' => $arrParams['no_usuario'],
+                'email' => $arrParams['ds_email'],
+                'password' => Hash::make(time())
+            ]);;
+            $this->enviarEmailResetSenha($objUsuario);
+            $objFuncionarioUsuario = FuncionarioUsuarioEntity::create([
+                'id_funcionario' => $objFuncionario->id_funcionario,
+                'id_usuario' => $objUsuario->id,
+            ]);
+            DB::commit();
+            return $objFuncionarioUsuario;
+        } catch (Exception $exception) {
+            DB::rollBack();
+            throw new BusinessException(BusinessException::CUSTOMIZED, 'Erro ao definir senha');
+        }
     }
 
     /**
@@ -87,5 +110,26 @@ class FuncionarioUsuarioService
             throw new BusinessException(BusinessException::INVALID_ID, 'Usuário do Funcionario', 404);
         }
         return $objFuncionarioUsuario;
+    }
+
+    /**
+     * @param $strEmail
+     */
+    private function enviarEmailResetSenha($user)
+    {
+//        $passwordReset = PasswordReset::updateOrCreate(
+//            ['email' => $user->email],
+//            [
+//                'email' => $user->email,
+//                'token' => str_random(60)
+//            ]
+//        );
+        var_dump(13);
+        die;
+//        $user->sendPasswordResetNotification($passwordReset->token);
+//        event(new PasswordReset($user));
+//        PasswordBroker::class
+//        Password::sendResetLink(['email' => $strEmail]);
+//        $this->passwordBroker->sendResetLink(['email' => $user->email]);
     }
 }

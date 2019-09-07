@@ -22,6 +22,7 @@ class FuncionarioUsuarioValidate extends AbstractValidate
     {
         $this->validarFuncionario($arrParams);
         $this->validarUsuario($arrParams);
+        $this->validarEmail($arrParams);
     }
 
     /**
@@ -44,9 +45,22 @@ class FuncionarioUsuarioValidate extends AbstractValidate
     private function validarUsuario($arrParams): void
     {
         if (Validator::make($arrParams,
-            ['id_usuario' => 'required|integer|unique:tb_funcionario_usuario,id_usuario|exists:users,id']
+            ['no_usuario' => 'required|string|max:255']
         )->fails()) {
-            throw new BusinessException(BusinessException::INVALID_PARAM, 'Usuário');
+            throw new BusinessException(BusinessException::INVALID_PARAM, 'Apelido do Usuário');
+        }
+    }
+
+    /**
+     * @param $arrParams
+     * @throws BusinessException
+     */
+    private function validarEmail($arrParams): void
+    {
+        if (Validator::make($arrParams,
+            ['ds_email' => 'required|string|email|max:255|unique:users,email']
+        )->fails()) {
+            throw new BusinessException(BusinessException::INVALID_PARAM, 'E-mail');
         }
     }
 }

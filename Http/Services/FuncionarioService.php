@@ -46,7 +46,7 @@ class FuncionarioService
      */
     public function listar()
     {
-        return $this->funcionarioRepository->all();
+        return $this->funcionarioRepository->listar();
     }
 
     /**

@@ -3,12 +3,14 @@
 namespace App\Modules\Funcionario\Http\Services;
 
 use App\Core\Domain\ModelHasRolesRepository;
+use App\Core\Domain\PasswordResetsEntity;
 use App\Core\Domain\RoleEntity;
 use App\Core\Domain\UserEntity;
 use App\Core\Exceptions\BusinessException;
 use App\Modules\Funcionario\Domain\FuncionarioUsuarioEntity;
 use App\Modules\Funcionario\Domain\FuncionarioUsuarioRepository;
 use App\Modules\Funcionario\Validate\FuncionarioUsuarioValidate;
+use DateTime;
 use Exception;
 use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Support\Facades\DB;
@@ -186,11 +188,18 @@ class FuncionarioUsuarioService
     }
 
     /**
-     * @param $strEmail
+     * @param $user
+     * @throws Exception
      */
     private function enviarEmailResetSenha($user)
     {
-        $user->sendPasswordResetNotification(str_random(60));
+        $strToken = str_random(60);
+        $objRset = new PasswordResetsEntity;
+        $objRset->email = $user->email;
+        $objRset->token = $strToken;
+        $objRset->created_at = new DateTime;
+        $objRset->save();
+        $user->sendPasswordResetNotification($strToken);
     }
 
     /**
@@ -206,12 +215,12 @@ class FuncionarioUsuarioService
             $this->funcionarioUsuarioValidate->validarAlteracao($arrParams, $objFuncionarioUsuario->id_usuario);
             $objUsuario = UserEntity::find($objFuncionarioUsuario->id_usuario);
             $booAlterarSenha = $arrParams['ds_email'] !== $objUsuario->email;
-            $this->popularUsuario($objUsuario, $arrParams, $booAlterarSenha);
+            $this->popularUsuario($objUsuario, $arrParams, false);
             $objPerfil = $this->popularPerfil($objUsuario, $arrParams);
-            DB::commit();
             if ($booAlterarSenha) {
                 $this->enviarEmailResetSenha($objUsuario);
             }
+            DB::commit();
             return $this->popularRetorno($objUsuario, $objPerfil);
         } catch (Exception $exception) {
             DB::rollBack();

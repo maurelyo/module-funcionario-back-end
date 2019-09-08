@@ -73,12 +73,12 @@ class FuncionarioUsuarioService
                 'name' => $arrParams['no_usuario'],
                 'email' => $arrParams['ds_email'],
                 'password' => Hash::make(time())
-            ]);;
-            $this->enviarEmailResetSenha($objUsuario);
+            ]);
             $objFuncionarioUsuario = FuncionarioUsuarioEntity::create([
                 'id_funcionario' => $objFuncionario->id_funcionario,
                 'id_usuario' => $objUsuario->id,
             ]);
+            $this->enviarEmailResetSenha($objUsuario);
             DB::commit();
             return $objFuncionarioUsuario;
         } catch (Exception $exception) {
@@ -117,19 +117,6 @@ class FuncionarioUsuarioService
      */
     private function enviarEmailResetSenha($user)
     {
-//        $passwordReset = PasswordReset::updateOrCreate(
-//            ['email' => $user->email],
-//            [
-//                'email' => $user->email,
-//                'token' => str_random(60)
-//            ]
-//        );
-        var_dump(13);
-        die;
-//        $user->sendPasswordResetNotification($passwordReset->token);
-//        event(new PasswordReset($user));
-//        PasswordBroker::class
-//        Password::sendResetLink(['email' => $strEmail]);
-//        $this->passwordBroker->sendResetLink(['email' => $user->email]);
+        $user->sendPasswordResetNotification(str_random(60));
     }
 }

@@ -16,5 +16,6 @@ Route::group(['middleware' => ['api']], function () {
         Route::post('/{funcionario}/usuario',   'FuncionarioUsuarioController@store');
         Route::delete('/{funcionario}/usuario', 'FuncionarioUsuarioController@destroy');
         Route::get('/{funcionario}/usuario', 'FuncionarioUsuarioController@show');
+        Route::put('/{funcionario}/usuario', 'FuncionarioUsuarioController@update');
     });
 });

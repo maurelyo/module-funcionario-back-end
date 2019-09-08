@@ -16,7 +16,6 @@ class FuncionarioUsuarioValidate extends AbstractValidate
 {
     /**
      * @param array $arrParams
-     * @param null $strIdFuncionario
      */
     public function validar(array $arrParams = array()): void
     {
@@ -24,6 +23,32 @@ class FuncionarioUsuarioValidate extends AbstractValidate
         $this->validarUsuario($arrParams);
         $this->validarEmail($arrParams);
         $this->validarPerfil($arrParams);
+    }
+
+    /**
+     * @param array $arrParams
+     * @param $intIdUsuario
+     */
+    public function validarAlteracao(array $arrParams, int $intIdUsuario)
+    {
+        $this->validarUsuario($arrParams);
+        $this->validarEmailUnico($arrParams, (string)$intIdUsuario);
+        $this->validarPerfil($arrParams);
+    }
+
+    /**
+     * @param array $arrParams
+     * @param string $strIdExcecao
+     */
+    public function validarEmailUnico(array $arrParams, $strIdExcecao = ''): void
+    {
+        if (Validator::make($arrParams,
+            ['ds_email' => 'unique:users,email,' . $strIdExcecao . ',id'])->fails()
+        ) {
+            throw new BusinessException(
+                BusinessException::CUSTOMIZED, 'Já existe um cadastro vinculado à este CPF'
+            );
+        }
     }
 
     /**

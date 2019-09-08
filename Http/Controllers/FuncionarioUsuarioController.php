@@ -60,4 +60,14 @@ class FuncionarioUsuarioController extends Controller
     {
         return new FuncionarioUsuarioResource($this->funcionarioUsuarioService->recuperar($strIdFuncionario));
     }
+
+    /**
+     * @param $strIdFuncionario
+     * @param Request $request
+     * @return FuncionarioUsuarioResource
+     */
+    public function update($strIdFuncionario, Request $request)
+    {
+        return new FuncionarioUsuarioResource($this->funcionarioUsuarioService->alterar($strIdFuncionario, $request->all()));
+    }
 }

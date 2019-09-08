@@ -217,7 +217,7 @@ class FuncionarioUsuarioService
             DB::rollBack();
             throw new BusinessException(
                 BusinessException::CUSTOMIZED,
-                $exception instanceof BusinessException ? $exception->getMessage() : 'Falha ao enviar senha',
+                $exception instanceof BusinessException ? substr($exception->getMessage(), 0, -1) : 'Falha ao enviar senha',
                 $exception->getCode()
             );
         }

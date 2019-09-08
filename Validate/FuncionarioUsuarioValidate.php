@@ -46,7 +46,7 @@ class FuncionarioUsuarioValidate extends AbstractValidate
             ['ds_email' => 'unique:users,email,' . $strIdExcecao . ',id'])->fails()
         ) {
             throw new BusinessException(
-                BusinessException::CUSTOMIZED, 'Já existe um cadastro vinculado à este CPF'
+                BusinessException::CUSTOMIZED, 'Já existe um cadastro vinculado à este e-mail'
             );
         }
     }

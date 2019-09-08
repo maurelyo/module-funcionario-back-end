@@ -32,8 +32,12 @@ class FuncionarioUsuarioRepository extends AbstractRepository
             'fu.id_usuario',
             'u.name as no_usuario',
             'u.email as ds_email',
+            'r.id as id_perfil',
+            'r.name as no_perfil',
         ])
             ->join('users as u', 'u.id', '=', 'fu.id_usuario')
+            ->leftJoin('model_has_roles as mhr', 'u.id', '=', 'mhr.model_id')
+            ->leftJoin('roles as r', 'r.id', '=', 'mhr.role_id')
             ->where('id_funcionario', $strIdFuncionario);
     }
 }

@@ -18,6 +18,8 @@ class FuncionarioUsuarioResource extends JsonResource
             'id_usuario'     => $this->id_usuario,
             'no_usuario' => $this->no_usuario,
             'ds_email' => $this->ds_email,
+            'id_perfil' => $this->id_perfil,
+            'no_perfil' => $this->no_perfil,
         ];
     }
 }

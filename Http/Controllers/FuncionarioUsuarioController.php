@@ -3,7 +3,6 @@
 namespace App\Modules\Funcionario\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
-use App\Modules\Funcionario\Domain\FuncionarioUsuarioEntity;
 use App\Modules\Funcionario\Http\Resources\FuncionarioUsuarioResource;
 use App\Modules\Funcionario\Http\Services\FuncionarioUsuarioService;
 use Exception;
@@ -37,7 +36,7 @@ class FuncionarioUsuarioController extends Controller
             $request->all(),
             ['id_funcionario' => $strIdFuncionario]
         ));
-        return response(['data' => $return instanceof FuncionarioUsuarioEntity]);
+        return new FuncionarioUsuarioResource($return);
     }
 
     /**

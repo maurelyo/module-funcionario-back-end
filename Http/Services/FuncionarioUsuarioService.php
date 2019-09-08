@@ -2,6 +2,7 @@
 
 namespace App\Modules\Funcionario\Http\Services;
 
+use App\Core\Domain\RoleEntity;
 use App\Core\Domain\UserEntity;
 use App\Core\Exceptions\BusinessException;
 use App\Modules\Funcionario\Domain\FuncionarioUsuarioEntity;
@@ -60,10 +61,10 @@ class FuncionarioUsuarioService
 
     /**
      * @param array $arrParams
-     * @return FuncionarioUsuarioEntity
+     * @return stdClass
      * @throws Exception
      */
-    public function cadastrar(array $arrParams = array()): FuncionarioUsuarioEntity
+    public function cadastrar(array $arrParams = array())
     {
         DB::beginTransaction();
         try {
@@ -74,16 +75,28 @@ class FuncionarioUsuarioService
                 'email' => $arrParams['ds_email'],
                 'password' => Hash::make(time())
             ]);
-            $objFuncionarioUsuario = FuncionarioUsuarioEntity::create([
+            $objPerfil = RoleEntity::find($arrParams['id_perfil']);
+            $objUsuario->assignRole($objPerfil->name);
+            FuncionarioUsuarioEntity::create([
                 'id_funcionario' => $objFuncionario->id_funcionario,
                 'id_usuario' => $objUsuario->id,
             ]);
             $this->enviarEmailResetSenha($objUsuario);
             DB::commit();
-            return $objFuncionarioUsuario;
+            $objRetorno = new stdClass;
+            $objRetorno->id_usuario = $objUsuario->id;
+            $objRetorno->no_usuario = $objUsuario->name;
+            $objRetorno->ds_email = $objUsuario->email;
+            $objRetorno->id_perfil = $objPerfil->id;
+            $objRetorno->no_perfil = $objPerfil->name;
+            return $objRetorno;
         } catch (Exception $exception) {
             DB::rollBack();
-            throw new BusinessException(BusinessException::CUSTOMIZED, 'Erro ao definir senha');
+            throw new BusinessException(
+                BusinessException::CUSTOMIZED,
+                $exception instanceof BusinessException ? $exception->getMessage() : 'Falha ao enviar senha',
+                $exception->getCode()
+            );
         }
     }
 

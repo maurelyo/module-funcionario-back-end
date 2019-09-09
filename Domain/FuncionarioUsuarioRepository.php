@@ -31,13 +31,15 @@ class FuncionarioUsuarioRepository extends AbstractRepository
         return DB::table('tb_funcionario_usuario as fu')->select([
             'fu.id_usuario',
             'u.name as no_usuario',
+            'f.tx_foto',
             'u.email as ds_email',
             'r.id as id_perfil',
             'r.name as no_perfil',
         ])
+            ->join('tb_funcionario as f', 'f.id_funcionario', '=', 'fu.id_funcionario')
             ->join('users as u', 'u.id', '=', 'fu.id_usuario')
             ->leftJoin('model_has_roles as mhr', 'u.id', '=', 'mhr.model_id')
             ->leftJoin('roles as r', 'r.id', '=', 'mhr.role_id')
-            ->where('id_funcionario', $strIdFuncionario);
+            ->where('fu.id_funcionario', $strIdFuncionario);
     }
 }

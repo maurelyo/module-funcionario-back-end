@@ -3,14 +3,13 @@
 namespace App\Modules\Funcionario\Http\Services;
 
 use App\Core\Domain\ModelHasRolesRepository;
-use App\Core\Domain\PasswordResetsEntity;
 use App\Core\Domain\RoleEntity;
 use App\Core\Domain\UserEntity;
 use App\Core\Exceptions\BusinessException;
+use App\Core\Traits\PasswordResetTrait;
 use App\Modules\Funcionario\Domain\FuncionarioUsuarioEntity;
 use App\Modules\Funcionario\Domain\FuncionarioUsuarioRepository;
 use App\Modules\Funcionario\Validate\FuncionarioUsuarioValidate;
-use DateTime;
 use Exception;
 use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +22,8 @@ use stdClass;
  */
 class FuncionarioUsuarioService
 {
+    use PasswordResetTrait;
+
     /**
      * @var FuncionarioUsuarioValidate
      */
@@ -188,21 +189,6 @@ class FuncionarioUsuarioService
     }
 
     /**
-     * @param $user
-     * @throws Exception
-     */
-    private function enviarEmailResetSenha($user)
-    {
-        $strToken = str_random(60);
-        $objRset = new PasswordResetsEntity;
-        $objRset->email = $user->email;
-        $objRset->token = $strToken;
-        $objRset->created_at = new DateTime;
-        $objRset->save();
-        $user->sendPasswordResetNotification($strToken);
-    }
-
-    /**
      * @param $id
      * @param array $arrParams
      * @return stdClass
@@ -218,7 +204,7 @@ class FuncionarioUsuarioService
             $this->popularUsuario($objUsuario, $arrParams, false);
             $objPerfil = $this->popularPerfil($objUsuario, $arrParams);
             if ($booAlterarSenha) {
-                $this->enviarEmailResetSenha($objUsuario);
+                $this->enviarEmailResetSenha($objUsuario->email);
             }
             DB::commit();
             return $this->popularRetorno($objUsuario, $objPerfil);

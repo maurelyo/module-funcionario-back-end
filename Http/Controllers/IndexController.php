@@ -76,4 +76,15 @@ class IndexController extends Controller
     {
         return new FuncionarioResource($this->funcionarioService->recuperar($id));
     }
+
+    /**
+     * @param $id
+     * @param Request $request
+     * @return FuncionarioResource
+     * @throws Exception
+     */
+    public function patch($id, Request $request)
+    {
+        return new FuncionarioResource($this->funcionarioService->alterarPatch($id, $request->all()));
+    }
 }

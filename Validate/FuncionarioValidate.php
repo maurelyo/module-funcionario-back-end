@@ -44,7 +44,7 @@ class FuncionarioValidate extends AbstractValidate
      * @param $arrParams
      * @throws BusinessException
      */
-    private function validarFoto($arrParams): void
+    public function validarFoto($arrParams): void
     {
         if (Validator::make($arrParams,
             ['tx_foto' => 'nullable|string'])->fails()

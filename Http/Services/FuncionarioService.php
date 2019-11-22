@@ -69,7 +69,7 @@ class FuncionarioService
      * @return mixed
      * @throws Exception
      */
-    public function alterar($id, array $arrParams = array())
+    public function alterar($id, array $arrParams = array()): FuncionarioEntity
     {
         $this->funcionarioValidate->validar($arrParams);
         $objFuncionario = $this->recuperar($id);
@@ -118,5 +118,23 @@ class FuncionarioService
         $objFuncionario->tx_foto = isset($arrParams['tx_foto']) ? $arrParams['tx_foto'] : null;
         $objFuncionario->dt_alteracao   = new DateTime;
         $objFuncionario->id_usuario     = Auth::user()->getAuthIdentifier();
+    }
+
+    /**
+     * @param $id
+     * @param array $arrParams
+     * @return FuncionarioEntity
+     * @throws Exception
+     */
+    public function alterarPatch($id, array $arrParams = array()): FuncionarioEntity
+    {
+        $objFuncionario = $this->recuperar($id);
+        if (isset($arrParams['tx_foto'])) {
+            $this->funcionarioValidate->validarFoto($arrParams);
+            $objFuncionario->tx_foto = $arrParams['tx_foto'];
+        }
+        $objFuncionario->dt_alteracao = new DateTime;
+        $objFuncionario->id_usuario = Auth::user()->getAuthIdentifier();
+        return $objFuncionario;
     }
 }

@@ -135,6 +135,7 @@ class FuncionarioService
         }
         $objFuncionario->dt_alteracao = new DateTime;
         $objFuncionario->id_usuario = Auth::user()->getAuthIdentifier();
+        $objFuncionario->save();
         return $objFuncionario;
     }
 }

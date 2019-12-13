@@ -86,7 +86,7 @@ class FuncionarioUsuarioService
             $this->popularFuncionarioUsuario($objUsuario, $arrParams);
             $objPerfil = $this->popularPerfil($objUsuario, $arrParams);
             DB::commit();
-            $this->enviarEmailResetSenha($objUsuario);
+            $this->enviarEmailResetSenha($objUsuario->email);
             return $this->popularRetorno($objUsuario, $objPerfil);
         } catch (Exception $exception) {
             DB::rollBack();

@@ -36,7 +36,7 @@ class FuncionarioUsuarioController extends Controller
             $request->all(),
             ['id_funcionario' => $strIdFuncionario]
         ));
-        return new FuncionarioUsuarioResource($return);
+        return response(['data' => $return]);
     }
 
     /**
@@ -68,6 +68,6 @@ class FuncionarioUsuarioController extends Controller
      */
     public function update($strIdFuncionario, Request $request)
     {
-        return new FuncionarioUsuarioResource($this->funcionarioUsuarioService->alterar($strIdFuncionario, $request->all()));
+        return response(['data' => $this->funcionarioUsuarioService->alterar($strIdFuncionario, $request->all())]);
     }
 }

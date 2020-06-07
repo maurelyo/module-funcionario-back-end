@@ -161,18 +161,22 @@ class FuncionarioUsuarioService
     }
 
     /**
-     * @param $id
+     * @param $idFuncionario
      * @return mixed
      * @throws Exception
      */
-    public function excluir($id): bool
+    public function excluir($idFuncionario): bool
     {
-        $objFuncionarioUsuario = $this->recuperarPorFuncionario($id);
+        $this->funcionarioUsuarioValidate->validarUuid($idFuncionario);
+        $objFuncionarioUsuario = FuncionarioUsuarioEntity::where('id_funcionario', $idFuncionario)->first();
+        if (!$objFuncionarioUsuario) {
+            return false;
+        }
 
         // Exclusao logica de usuario
         app('App\Core\Http\Controllers\UserController')->destroy($objFuncionarioUsuario->id_usuario);
 
-        return FuncionarioUsuarioEntity::where('id_funcionario', $id)->delete();
+        return FuncionarioUsuarioEntity::where('id_funcionario', $idFuncionario)->delete();
     }
 
     /**
@@ -183,20 +187,6 @@ class FuncionarioUsuarioService
     {
         $this->funcionarioUsuarioValidate->validarUuid($id);
         $objFuncionarioUsuario = $this->funcionarioUsuarioRepository->recuperar($id)->first();
-        if (!$objFuncionarioUsuario) {
-            throw new BusinessException(BusinessException::INVALID_ID, 'Usuário do Funcionario', 404);
-        }
-        return $objFuncionarioUsuario;
-    }
-
-    /**
-     * @param $idFuncionario
-     * @return stdClass[id_usuario, name, email]
-     */
-    public function recuperarPorFuncionario($idFuncionario)
-    {
-        $this->funcionarioUsuarioValidate->validarUuid($idFuncionario);
-        $objFuncionarioUsuario = FuncionarioUsuarioEntity::where('id_funcionario', $idFuncionario)->first();
         if (!$objFuncionarioUsuario) {
             throw new BusinessException(BusinessException::INVALID_ID, 'Usuário do Funcionario', 404);
         }

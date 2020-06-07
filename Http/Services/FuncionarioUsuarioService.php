@@ -52,20 +52,17 @@ class FuncionarioUsuarioService
     /**
      * FuncionarioUsuarioService constructor.
      * @param FuncionarioUsuarioValidate $funcionarioUsuarioValidate
-     * @param FuncionarioService $funcionarioService
      * @param FuncionarioUsuarioRepository $funcionarioUsuarioRepository
      * @param PasswordBroker $passwordBroker
      * @param ModelHasRolesRepository $modelRoleRepository
      */
     public function __construct(
         FuncionarioUsuarioValidate $funcionarioUsuarioValidate,
-        FuncionarioService $funcionarioService,
         FuncionarioUsuarioRepository $funcionarioUsuarioRepository,
         PasswordBroker $passwordBroker,
         ModelHasRolesRepository $modelRoleRepository
     ) {
         $this->funcionarioUsuarioValidate = $funcionarioUsuarioValidate;
-        $this->funcionarioService = $funcionarioService;
         $this->funcionarioUsuarioRepository = $funcionarioUsuarioRepository;
         $this->passwordBroker = $passwordBroker;
         $this->modelRoleRepository = $modelRoleRepository;
@@ -140,9 +137,9 @@ class FuncionarioUsuarioService
      */
     private function popularFuncionarioUsuario(UserEntity $objUsuario, array $arrParams): FuncionarioUsuarioEntity
     {
-        $objFuncionario = $this->funcionarioService->recuperar($arrParams['id_funcionario']);
+        $this->funcionarioUsuarioValidate->validarFuncionario($arrParams);
         return FuncionarioUsuarioEntity::create([
-            'id_funcionario' => $objFuncionario->id_funcionario,
+            'id_funcionario' => $arrParams['id_funcionario'],
             'id_usuario' => $objUsuario->id,
         ]);
     }
@@ -164,14 +161,22 @@ class FuncionarioUsuarioService
     }
 
     /**
-     * @param $id
+     * @param $idFuncionario
      * @return mixed
      * @throws Exception
      */
-    public function excluir($id): bool
+    public function excluir($idFuncionario): bool
     {
-        $this->recuperar($id);
-        return FuncionarioUsuarioEntity::where('id_funcionario', $id)->delete();
+        $this->funcionarioUsuarioValidate->validarUuid($idFuncionario);
+        $objFuncionarioUsuario = FuncionarioUsuarioEntity::where('id_funcionario', $idFuncionario)->first();
+        if (!$objFuncionarioUsuario) {
+            return false;
+        }
+
+        // Exclusao logica de usuario
+        app('App\Core\Http\Controllers\UserController')->destroy($objFuncionarioUsuario->id_usuario);
+
+        return FuncionarioUsuarioEntity::where('id_funcionario', $idFuncionario)->delete();
     }
 
     /**

@@ -20,6 +20,9 @@ class FuncionarioResource extends JsonResource
             'dt_nascimento'  => $this->dt_nascimento,
             'tx_foto'        => $this->tx_foto,
             'dt_alteracao'   => $this->dt_alteracao,
+            'no_usuario'     => $this->no_usuario,
+            'ds_email'       => $this->ds_email,
+            'nu_telefone'    => $this->nu_telefone,
         ];
     }
 }

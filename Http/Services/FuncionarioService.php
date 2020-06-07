@@ -23,22 +23,31 @@ class FuncionarioService
      * @var FuncionarioRepository
      */
     private $funcionarioRepository;
+
     /**
      * @var FuncionarioValidate
      */
     private $funcionarioValidate;
 
     /**
+     * @var FuncionarioUsuarioService
+     */
+    private $funcionarioUsuarioService;
+
+    /**
      * FuncionarioService constructor.
      * @param FuncionarioRepository $funcionarioRepository
      * @param FuncionarioValidate $funcionarioValidate
+     * @param FuncionarioUsuarioService $funcionarioUsuarioService
      */
     public function __construct(
         FuncionarioRepository $funcionarioRepository,
-        FuncionarioValidate $funcionarioValidate
+        FuncionarioValidate $funcionarioValidate,
+        FuncionarioUsuarioService $funcionarioUsuarioService
     ) {
         $this->funcionarioRepository = $funcionarioRepository;
         $this->funcionarioValidate = $funcionarioValidate;
+        $this->funcionarioUsuarioService = $funcionarioUsuarioService;
     }
 
     /**
@@ -79,14 +88,18 @@ class FuncionarioService
     }
 
     /**
-     * @param $id
+     * @param $idFuncionario
      * @return mixed
      * @throws Exception
      */
-    public function excluir($id)
+    public function excluir($idFuncionario)
     {
-        $objFuncionario = $this->recuperar($id);
-        $this->funcionarioRepository->delete($id);
+        // Realiza exclusao do Usuario
+        $this->funcionarioUsuarioService->excluir($idFuncionario);
+
+        $objFuncionario = $this->recuperar($idFuncionario);
+        $this->funcionarioRepository->delete($idFuncionario);
+
         return $objFuncionario;
     }
 

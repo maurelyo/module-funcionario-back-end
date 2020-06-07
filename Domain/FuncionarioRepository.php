@@ -37,14 +37,15 @@ class FuncionarioRepository extends AbstractRepository
             'c.id_carteira',
             't.nu_telefone',
         ])
-            ->join('tb_carteira as c', 'f.id_funcionario', '=', 'c.id_funcionario')
+            ->leftJoin('tb_carteira as c', 'f.id_funcionario', '=', 'c.id_funcionario')
             ->leftJoin('tb_funcionario_usuario as fu', 'f.id_funcionario', '=', 'fu.id_funcionario')
             ->leftJoin('users as u', 'u.id', '=', 'fu.id_usuario')
             ->leftJoin('tb_funcionario_telefone as ft', 'f.id_funcionario', '=', 'ft.id_funcionario')
             ->leftJoin('tb_telefone as t', function ($join) {
                 $join->on('t.id_telefone', '=', 'ft.id_telefone')->whereNull(['t.dt_exclusao']);
             })
-            ->whereNull(['f.dt_exclusao']);
+            ->whereNull(['f.dt_exclusao'])
+            ->orderBy('f.no_funcionario');
 
     }
 }
